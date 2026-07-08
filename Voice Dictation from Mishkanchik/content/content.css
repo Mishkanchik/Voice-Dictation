@@ -1,0 +1,133 @@
+#voice-dictation-widget {
+  all: initial;
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2147483647;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+#voice-dictation-widget.vd-visible {
+  display: flex;
+}
+
+#voice-dictation-widget * {
+  box-sizing: border-box;
+}
+
+.vd-transcript {
+  pointer-events: none;
+  max-width: 320px;
+  min-width: 120px;
+  padding: 12px 16px;
+  background: rgba(15, 15, 26, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: 14px;
+  color: #e8e8f0;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  word-wrap: break-word;
+}
+
+.vd-transcript.vd-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.vd-transcript.vd-interim {
+  color: #9898b8;
+  font-style: italic;
+}
+
+.vd-mic-btn {
+  pointer-events: auto;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(102, 126, 234, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: visible;
+}
+
+.vd-mic-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.vd-mic-btn:active {
+  transform: scale(0.95);
+}
+
+.vd-mic-btn svg {
+  width: 28px;
+  height: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.vd-mic-btn.vd-recording {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  box-shadow: 0 6px 24px rgba(255, 107, 107, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: vd-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes vd-pulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(255, 107, 107, 0.5), 0 0 0 0 rgba(255, 107, 107, 0.4); }
+  50% { box-shadow: 0 6px 24px rgba(255, 107, 107, 0.5), 0 0 0 12px rgba(255, 107, 107, 0); }
+}
+
+.vd-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 107, 107, 0.6);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vd-mic-btn.vd-recording .vd-pulse-ring {
+  animation: vd-ring 1.5s ease-out infinite;
+}
+
+@keyframes vd-ring {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+
+.vd-target-indicator {
+  pointer-events: none;
+  position: fixed;
+  z-index: 2147483646;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2), 0 0 20px rgba(102, 126, 234, 0.3);
+  transition: all 0.2s ease;
+  display: none;
+}
+
+.vd-target-indicator.vd-show {
+  display: block;
+}
